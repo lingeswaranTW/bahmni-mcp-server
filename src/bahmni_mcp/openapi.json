@@ -1,0 +1,422 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Bahmni / OpenMRS REST API",
+    "description": "Core Clinical, Reference Data, and OpenMRS Standard APIs required for MCP Server implementation.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://{host}/openmrs/ws",
+      "variables": {
+        "host": {
+          "default": "example.com",
+          "description": "Your Bahmni/OpenMRS instance host"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "cookieAuth": []
+    },
+    {
+      "basicAuth": []
+    },
+    {
+      "headerSessionId": []
+    }
+  ],
+  "paths": {
+    "/rest/v1/bahmnicore/bahmniencounter": {
+      "post": {
+        "summary": "Create/update an encounter transaction",
+        "description": "Bundles observations, diagnoses, orders, and dispositions into a single transaction.",
+        "operationId": "createOrUpdateEncounterTransaction",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Encounter created/updated successfully"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmnicore/bahmniencounter/find": {
+      "post": {
+        "summary": "Search for encounters",
+        "description": "Search for encounters by parameters.",
+        "operationId": "findEncounters",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "List of encounters"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmnicore/bahmniencounter/{uuid}": {
+      "delete": {
+        "summary": "Void/delete an encounter",
+        "operationId": "deleteEncounter",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Encounter successfully deleted"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmnicore/observations": {
+      "get": {
+        "summary": "Get observations",
+        "description": "Get observations for a visit or an encounter.",
+        "operationId": "getObservations",
+        "parameters": [
+          {
+            "name": "visitUuid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "encounterUuid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "concept",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of observations"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmnicore/visit": {
+      "get": {
+        "summary": "Visit management",
+        "description": "Manage, open, or close visits.",
+        "operationId": "manageVisits",
+        "responses": {
+          "200": {
+            "description": "Visit data retrieved"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmnicore/drugOrders": {
+      "get": {
+        "summary": "Get drug orders",
+        "description": "Get drug orders for a patient.",
+        "operationId": "getDrugOrders",
+        "responses": {
+          "200": {
+            "description": "List of drug orders"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmnicore/diagnosis": {
+      "get": {
+        "summary": "Get diagnoses",
+        "description": "Get diagnoses for a patient.",
+        "operationId": "getDiagnoses",
+        "responses": {
+          "200": {
+            "description": "List of diagnoses"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmnicore/patientprofile": {
+      "post": {
+        "summary": "Create/update patient profile",
+        "description": "Create or update patient demographics and identifiers.",
+        "operationId": "createOrUpdatePatientProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Patient profile created/updated"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmnicore/disposition": {
+      "get": {
+        "summary": "Get disposition",
+        "description": "Get disposition rules (admit/discharge/transfer).",
+        "operationId": "getDisposition",
+        "responses": {
+          "200": {
+            "description": "Disposition data retrieved"
+          }
+        }
+      }
+    },
+    "/rest/v1/reference-data/drug/{uuid}": {
+      "get": {
+        "summary": "Get drug details",
+        "operationId": "getDrugById",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Drug details retrieved"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmni/terminologies/concepts": {
+      "get": {
+        "summary": "Search concepts/terminology",
+        "operationId": "searchTerminologyConcepts",
+        "parameters": [
+          {
+            "name": "term",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of matching concepts"
+          }
+        }
+      }
+    },
+    "/rest/v1/addressHierarchy/{uuid}": {
+      "get": {
+        "summary": "Get address hierarchy entry",
+        "operationId": "getAddressHierarchyEntry",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Address hierarchy retrieved"
+          }
+        }
+      }
+    },
+    "/rest/v1/bahmnicore/diseaseTemplates": {
+      "post": {
+        "summary": "Get disease templates",
+        "description": "Get disease templates for a patient.",
+        "operationId": "getDiseaseTemplates",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Disease templates retrieved"
+          }
+        }
+      }
+    },
+    "/rest/v1/patient": {
+      "get": {
+        "summary": "Search patients",
+        "operationId": "searchPatients",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of matching patients"
+          }
+        }
+      }
+    },
+    "/rest/v1/patient/{uuid}": {
+      "get": {
+        "summary": "Get patient by UUID",
+        "operationId": "getPatientById",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Patient details retrieved"
+          }
+        }
+      }
+    },
+    "/rest/v1/visit": {
+      "get": {
+        "summary": "Get visits for a patient",
+        "operationId": "getVisitsForPatient",
+        "parameters": [
+          {
+            "name": "patient",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of patient visits"
+          }
+        }
+      }
+    },
+    "/rest/v1/concept": {
+      "get": {
+        "summary": "Search standard concepts",
+        "operationId": "searchOpenMRSConcepts",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of standard OpenMRS concepts"
+          }
+        }
+      }
+    },
+    "/rest/v1/location": {
+      "get": {
+        "summary": "Get all locations",
+        "operationId": "getAllLocations",
+        "responses": {
+          "200": {
+            "description": "List of locations retrieved"
+          }
+        }
+      }
+    },
+    "/rest/v1/session": {
+      "get": {
+        "summary": "Get current session info",
+        "description": "Get current session info or validate authentication.",
+        "operationId": "getSessionInfo",
+        "responses": {
+          "200": {
+            "description": "Session info retrieved"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Standard HTTP Basic Auth or sent via X-OpenMRS-Authorization header."
+      },
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "JSESSIONID",
+        "description": "JSESSIONID cookie"
+      },
+      "headerSessionId": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-OpenMRS-Session-Id",
+        "description": "Session ID passed as a header"
+      }
+    }
+  }
+}
